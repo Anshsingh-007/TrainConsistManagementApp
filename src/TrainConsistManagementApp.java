@@ -4,7 +4,7 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        // UC1
+        // ---------------- UC1 ----------------
         System.out.println("=== Train Consist Management App ===");
 
         List<String> trainConsist = new ArrayList<>();
@@ -14,7 +14,6 @@ public class TrainConsistManagementApp {
 
         // ---------------- UC2 ----------------
 
-        // Add Passenger Bogies
         trainConsist.add("Sleeper");
         trainConsist.add("AC Chair");
         trainConsist.add("First Class");
@@ -22,21 +21,29 @@ public class TrainConsistManagementApp {
         System.out.println("\nAfter adding bogies:");
         System.out.println(trainConsist);
 
-        // Remove a bogie
         trainConsist.remove("AC Chair");
 
         System.out.println("\nAfter removing 'AC Chair':");
         System.out.println(trainConsist);
 
-        // Check existence
         if (trainConsist.contains("Sleeper")) {
             System.out.println("\n'Sleeper' bogie exists in the train.");
-        } else {
-            System.out.println("\n'Sleeper' bogie not found.");
         }
 
-        // Final state
         System.out.println("\nFinal Train Consist:");
         System.out.println(trainConsist);
+
+        // ---------------- UC3 ----------------
+
+        Set<String> bogieIds = new HashSet<>();
+
+        bogieIds.add("B101");
+        bogieIds.add("B102");
+        bogieIds.add("B103");
+
+        bogieIds.add("B102"); // duplicate
+
+        System.out.println("\nUnique Bogie IDs:");
+        System.out.println(bogieIds);
     }
 }
