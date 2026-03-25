@@ -40,10 +40,33 @@ public class TrainConsistManagementApp {
         bogieIds.add("B101");
         bogieIds.add("B102");
         bogieIds.add("B103");
-
         bogieIds.add("B102"); // duplicate
 
         System.out.println("\nUnique Bogie IDs:");
         System.out.println(bogieIds);
+
+        // ---------------- UC4 ----------------
+
+        LinkedList<String> train = new LinkedList<>();
+
+        train.add("Engine");
+        train.add("Sleeper");
+        train.add("AC");
+        train.add("Cargo");
+        train.add("Guard");
+
+        System.out.println("\nInitial Train Consist:");
+        System.out.println(train);
+
+        train.add(2, "Pantry Car");
+
+        System.out.println("\nAfter adding Pantry Car at position 2:");
+        System.out.println(train);
+
+        train.removeFirst();
+        train.removeLast();
+
+        System.out.println("\nAfter removing first and last bogie:");
+        System.out.println(train);
     }
 }
