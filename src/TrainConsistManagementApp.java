@@ -1,49 +1,41 @@
 import java.util.*;
+import java.util.stream.*;
+
+// Bogie class
+class Bogie {
+    String name;
+    int capacity;
+
+    Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public String toString() {
+        return name + " (" + capacity + ")";
+    }
+}
 
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        // ---------------- UC1 ----------------
-        System.out.println("=== Train Consist Management App ===");
+        // Create list of bogies
+        List<Bogie> bogies = new ArrayList<>();
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 60));
+        bogies.add(new Bogie("First Class", 40));
+        bogies.add(new Bogie("Sleeper", 72)); // duplicate type for grouping
 
-        List<String> trainConsist = new ArrayList<>();
+        // Group bogies by name/type
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
 
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        // Display grouped result
+        System.out.println("Grouped Bogies:");
 
-        // ---------------- UC2 ----------------
-
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
-
-        System.out.println("\nAfter adding bogies:");
-        System.out.println(trainConsist);
-
-        trainConsist.remove("AC Chair");
-
-        System.out.println("\nAfter removing 'AC Chair':");
-        System.out.println(trainConsist);
-
-        if (trainConsist.contains("Sleeper")) {
-            System.out.println("\n'Sleeper' bogie exists in the train.");
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
         }
-
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(trainConsist);
-
-        // ---------------- UC3 ----------------
-
-        Set<String> bogieIds = new HashSet<>();
-
-        bogieIds.add("B101");
-        bogieIds.add("B102");
-        bogieIds.add("B103");
-
-        bogieIds.add("B102"); // duplicate
-
-        System.out.println("\nUnique Bogie IDs:");
-        System.out.println(bogieIds);
     }
 }
