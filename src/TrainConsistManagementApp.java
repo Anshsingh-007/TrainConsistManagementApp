@@ -1,49 +1,33 @@
 import java.util.*;
 
+class GoodsBogie {
+    String type;
+    String cargo;
+
+    GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+}
+
 public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        // ---------------- UC1 ----------------
-        System.out.println("=== Train Consist Management App ===");
+        List<GoodsBogie> bogies = Arrays.asList(
+                new GoodsBogie("Cylindrical", "Petroleum"),
+                new GoodsBogie("Rectangular", "Coal")
+        );
 
-        List<String> trainConsist = new ArrayList<>();
+        boolean isSafe = bogies.stream().allMatch(b ->
+                !(b.type.equalsIgnoreCase("Cylindrical") &&
+                        !b.cargo.equalsIgnoreCase("Petroleum"))
+        );
 
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
-
-        // ---------------- UC2 ----------------
-
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
-
-        System.out.println("\nAfter adding bogies:");
-        System.out.println(trainConsist);
-
-        trainConsist.remove("AC Chair");
-
-        System.out.println("\nAfter removing 'AC Chair':");
-        System.out.println(trainConsist);
-
-        if (trainConsist.contains("Sleeper")) {
-            System.out.println("\n'Sleeper' bogie exists in the train.");
+        if (isSafe) {
+            System.out.println("Train is SAFE");
+        } else {
+            System.out.println("Train is NOT SAFE");
         }
-
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(trainConsist);
-
-        // ---------------- UC3 ----------------
-
-        Set<String> bogieIds = new HashSet<>();
-
-        bogieIds.add("B101");
-        bogieIds.add("B102");
-        bogieIds.add("B103");
-
-        bogieIds.add("B102"); // duplicate
-
-        System.out.println("\nUnique Bogie IDs:");
-        System.out.println(bogieIds);
     }
 }
