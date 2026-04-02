@@ -1,49 +1,26 @@
-import java.util.*;
+class InvalidCapacityException extends Exception {
+    InvalidCapacityException(String msg) {
+        super(msg);
+    }
+}
+
+class PassengerBogie {
+    int capacity;
+
+    PassengerBogie(int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Invalid capacity");
+        }
+        this.capacity = capacity;
+    }
+}
 
 public class TrainConsistManagementApp {
-
     public static void main(String[] args) {
-
-        // ---------------- UC1 ----------------
-        System.out.println("=== Train Consist Management App ===");
-
-        List<String> trainConsist = new ArrayList<>();
-
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
-
-        // ---------------- UC2 ----------------
-
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC Chair");
-        trainConsist.add("First Class");
-
-        System.out.println("\nAfter adding bogies:");
-        System.out.println(trainConsist);
-
-        trainConsist.remove("AC Chair");
-
-        System.out.println("\nAfter removing 'AC Chair':");
-        System.out.println(trainConsist);
-
-        if (trainConsist.contains("Sleeper")) {
-            System.out.println("\n'Sleeper' bogie exists in the train.");
+        try {
+            new PassengerBogie(0);
+        } catch (InvalidCapacityException e) {
+            System.out.println(e.getMessage());
         }
-
-        System.out.println("\nFinal Train Consist:");
-        System.out.println(trainConsist);
-
-        // ---------------- UC3 ----------------
-
-        Set<String> bogieIds = new HashSet<>();
-
-        bogieIds.add("B101");
-        bogieIds.add("B102");
-        bogieIds.add("B103");
-
-        bogieIds.add("B102"); // duplicate
-
-        System.out.println("\nUnique Bogie IDs:");
-        System.out.println(bogieIds);
     }
 }
