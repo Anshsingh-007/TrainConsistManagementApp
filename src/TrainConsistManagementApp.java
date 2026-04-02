@@ -1,12 +1,11 @@
 import java.util.*;
+import java.util.stream.*;
 
-class GoodsBogie {
-    String type;
-    String cargo;
+class Bogie {
+    int capacity;
 
-    GoodsBogie(String type, String cargo) {
-        this.type = type;
-        this.cargo = cargo;
+    Bogie(int capacity) {
+        this.capacity = capacity;
     }
 }
 
@@ -14,20 +13,28 @@ public class TrainConsistManagementApp {
 
     public static void main(String[] args) {
 
-        List<GoodsBogie> bogies = Arrays.asList(
-                new GoodsBogie("Cylindrical", "Petroleum"),
-                new GoodsBogie("Rectangular", "Coal")
-        );
-
-        boolean isSafe = bogies.stream().allMatch(b ->
-                !(b.type.equalsIgnoreCase("Cylindrical") &&
-                        !b.cargo.equalsIgnoreCase("Petroleum"))
-        );
-
-        if (isSafe) {
-            System.out.println("Train is SAFE");
-        } else {
-            System.out.println("Train is NOT SAFE");
+        List<Bogie> list = new ArrayList<>();
+        for (int i = 0; i < 100000; i++) {
+            list.add(new Bogie(70));
+            list.add(new Bogie(50));
         }
+
+        // Loop
+        long start1 = System.nanoTime();
+        List<Bogie> loopResult = new ArrayList<>();
+        for (Bogie b : list) {
+            if (b.capacity > 60) loopResult.add(b);
+        }
+        long end1 = System.nanoTime();
+
+        // Stream
+        long start2 = System.nanoTime();
+        List<Bogie> streamResult = list.stream()
+                .filter(b -> b.capacity > 60)
+                .toList();
+        long end2 = System.nanoTime();
+
+        System.out.println("Loop Time: " + (end1 - start1));
+        System.out.println("Stream Time: " + (end2 - start2));
     }
 }
